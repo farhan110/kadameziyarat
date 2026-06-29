@@ -1,0 +1,24 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { Eye } from '@/components/StatCounter'
+export const metadata: Metadata = { title:'Our Services | Ziyarat Packages, Visa, Hotels & Transport' }
+const srvs = [
+  {t:'Complete Ziyarat Packages',d:'Fully organized tours to Iraq and Iran in Budget, Economy, Standard, Deluxe, and Premium tiers. Includes hotels, meals, transport, guided Ziyarat, and airport transfers.',ic:'📦'},
+  {t:'Ground Packages',d:'Already have flights? Our ground packages cover airport meet-and-assist, hotels, intercity transport, guided Ziyarat, and daily meals.',ic:'🚌'},
+  {t:'Iraq Visa Processing',d:'We process Iraq visas for pilgrims from all countries. Tourist visas, Arbaeen visas, and group Ziyarat visas with fast-tracked approval.',ic:'📋'},
+  {t:'Iran Visa Processing',d:'Full visa assistance for Mashhad, Qom, and Shiraz Ziyarat. Visa authorization code, documentation support, and embassy coordination.',ic:'🛂'},
+  {t:'Hotel Booking Near Shrines',d:'Verified hotels in Karbala, Najaf, Kazmain, Mashhad, and Qom, all within walking distance of the holy shrines. Economy to deluxe options.',ic:'🏨'},
+  {t:'Airport Transfers & Transport',d:'Comfortable air-conditioned vehicles for all transfers. Najaf Airport, Baghdad Airport, Mehran Border, and all intercity routes.',ic:'✈️'},
+  {t:'Guided Ziyarat with Scholars',d:'Knowledgeable guides who explain history and spiritual significance, lead Ziyarat recitations, and ensure no important site is missed.',ic:'📖'},
+  {t:'Custom & Private Tours',d:'Personalized itineraries for families and groups. Choose your cities, duration, hotel category, and pace of travel.',ic:'⭐'},
+  {t:'Arbaeen Walk Support',d:'Pre-walk accommodation in Najaf, luggage storage, walking group coordination, post-walk hotel in Karbala, and return transport.',ic:'🚶'},
+]
+export default function Services() {
+  return (<>
+    <div className="pg-hero"><div className="contain"><Eye text="Our Services" /><h1 className="h-sec font-grotesk mb-4">Everything You Need for a <span className="gold-text">Complete Ziyarat Experience</span></h1><p className="lead">From the moment you enquire about a package to the moment you return home, our team handles every detail so you can focus on your spiritual journey.</p></div></div>
+    <div className="sec"><div className="contain grid-3">{srvs.map(s=>(
+      <div key={s.t} className="glass"><div className="srv-icon">{s.ic}</div><h3 className="font-grotesk text-[15px] font-semibold mb-2">{s.t}</h3><p className="text-[13px] text-k-mu leading-[1.7] font-light">{s.d}</p></div>
+    ))}</div></div>
+    <div className="cta-sec"><div className="cta-glow" /><h2 className="h-sec font-grotesk mb-3 relative">Need help choosing <span className="gold-text">a package?</span></h2><p className="text-[14px] text-k-mu max-w-md mx-auto mb-7 leading-relaxed font-light relative">Tell us your travel dates and preferences, and we will recommend the best option.</p><Link href="/contact" className="btn-cta relative">Get a Custom Quote</Link></div>
+  </>)
+}
